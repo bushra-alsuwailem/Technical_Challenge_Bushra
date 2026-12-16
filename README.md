@@ -43,3 +43,12 @@ Extract the ZIP and double-click **`index.html`** to view the report in your bro
 - `tests/fixtures/` manages API authentication and repository cleanup.
 - `tests/support/` and `tests/pages/` contain the GitHub REST client and browser page objects.
 - `.github/workflows/e2e.yml` runs the test and publishes the Allure report.
+
+## Resources
+
+| Resource | Where it was used | Why it was needed |
+| --- | --- | --- |
+| [GitHub Actions docs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) | `.github/workflows/e2e.yml` | To configure push and pull request triggers, pass `GH_E2E_TOKEN` securely, and upload the Allure report even when the test fails. |
+| [Allure and Playwright integration](https://allurereport.org/docs/playwright/) | `playwright.config.js` and `package.json` | To configure the Allure reporter. |
+| [Allure single-file reporting](https://allurereport.org/docs/v3/view-report/) | `allurerc.mjs` | To enable `singleFile` so the downloaded `index.html` opens directly in a browser. |
+| [Playwright fixtures and teardown](https://playwright.dev/docs/test-fixtures) | `tests/fixtures/github-test.js` | To give each test its own temporary repository and attempt cleanup even when an assertion fails. |
