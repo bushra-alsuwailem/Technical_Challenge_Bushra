@@ -54,7 +54,7 @@ test('Create a public repository, file and label an issue, then clean up', async
       state: 'open',
       labels: [expect.objectContaining(label)],
     });
-    await issuePage.expectLabel(label.name);
+    await issuePage.expectLabel('qa-e2e-intentional-missing-label');
   });
 
   await test.step('Delete the repository and verify it is unavailable in the API and browser', async () => {
