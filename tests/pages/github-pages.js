@@ -33,7 +33,9 @@ export class IssuePage {
   }
 
   label(name) {
-    return this.page.getByText(name, { exact: true });
+    return this.page
+      .getByTestId('issue-labels')
+      .getByRole('link', { name, exact: true });
   }
 
   async expectLabel(name) {
