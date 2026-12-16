@@ -29,6 +29,7 @@ npm run report:open
 The workflow runs on pushes and same-repository pull requests. To run it in your own copy, add the token as a repository secret named `GH_E2E_TOKEN` under **Settings → Secrets and variables → Actions**.
 
 To view an existing report, open **Actions → GitHub issue end-to-end test**, select a run, and download **allure-report** from **Artifacts**.
+Extract the ZIP and double-click **index.html** to open the report in your browser.
 
 ## Project structure
 
