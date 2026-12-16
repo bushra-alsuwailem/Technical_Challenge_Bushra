@@ -1,0 +1,20 @@
+{
+  "name": "github-issue-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Bushra Alsuwailem",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "report:generate": "allure generate --clean allure-results",
+    "report:open": "allure open --host 127.0.0.1 allure-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "allure": "3.34.1",
+    "allure-playwright": "3.16.0"
+  }
+}

@@ -1,0 +1,38 @@
+# Masdr Technical Challenge
+
+A JavaScript Playwright test that creates a temporary public GitHub repository, opens an issue, adds a label, and deletes the repository. It verifies the GitHub REST API responses and checks the resulting changes on GitHub in Chromium.
+
+## Run locally
+
+1. Install Node.js 24 and clone `Technical_Challenge_Bushra`.
+2. Create a GitHub personal access token (classic) with the `public_repo` and `delete_repo` scopes. Use a personal account that can create and delete public repositories.
+3. From the project folder, run the following in macOS Terminal (zsh). The token prompt hides your input.
+
+```zsh
+npm ci
+npx playwright install chromium
+read -rs 'GH_E2E_TOKEN?GitHub token: '
+export GH_E2E_TOKEN
+npm test
+unset GH_E2E_TOKEN
+```
+
+To generate and open the Allure report, including after a test failure, run:
+
+```bash
+npm run report:generate
+npm run report:open
+```
+
+## GitHub Actions
+
+The workflow runs on pushes and same-repository pull requests. To run it in your own copy, add the token as a repository secret named `GH_E2E_TOKEN` under **Settings → Secrets and variables → Actions**.
+
+To view an existing report, open **Actions → GitHub issue end-to-end test**, select a run, and download **allure-report** from **Artifacts**.
+
+## Project structure
+
+- `tests/github-issue-lifecycle.spec.js` contains the end-to-end scenario and assertions.
+- `tests/fixtures/` manages API authentication and repository cleanup.
+- `tests/support/` and `tests/pages/` contain the GitHub REST client and browser page objects.
+- `.github/workflows/e2e.yml` runs the test and publishes the Allure report.
